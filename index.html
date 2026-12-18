@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Consulta Fácil CNPJ | A02</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="topo">
+    <div><span class="marca">Consulta Fácil CNPJ</span><span class="submarca">Cadastro empresarial</span></div>
+    <span class="projeto">Projeto A02 · v1.1</span>
+  </header>
+  <main>
+    <section class="cartao consulta" aria-labelledby="titulo">
+      <h1 id="titulo">Consulte uma empresa</h1>
+      <p class="introducao">Pesquise dados cadastrais de empresas brasileiras pelo CNPJ.</p>
+      <form id="formulario" novalidate>
+        <label for="cnpj">CNPJ</label>
+        <input id="cnpj" type="text" placeholder="00.000.000/0000-00"
+          maxlength="18" autocomplete="off" autocapitalize="characters" spellcheck="false"
+          aria-describedby="ajuda">
+        <p id="ajuda" class="ajuda">Aceita CNPJ numérico ou alfanumérico, com ou sem pontuação.</p>
+        <div class="acoes">
+          <button id="consultar" type="submit">Consultar empresa</button>
+          <button id="limpar" type="button" class="secundario">Limpar</button>
+        </div>
+      </form>
+      <p id="mensagem" role="status" aria-live="polite"></p>
+    </section>
+    <section id="resultado" class="cartao resultado" aria-labelledby="razao" hidden>
+      <div class="cabecalho-resultado">
+        <div>
+          <p class="rotulo">Razão social</p>
+          <h2 id="razao"></h2>
+          <p id="fantasia" class="introducao"></p>
+        </div>
+        <span id="situacao" class="situacao"></span>
+      </div>
+      <div class="abas" role="tablist" aria-label="Detalhes da empresa">
+        <button id="aba-cadastro" role="tab" aria-selected="true" aria-controls="painel-cadastro" type="button">Cadastro</button>
+        <button id="aba-fiscal" role="tab" aria-selected="false" aria-controls="painel-fiscal" tabindex="-1" type="button">Fiscal</button>
+        <button id="aba-atividades" role="tab" aria-selected="false" aria-controls="painel-atividades" tabindex="-1" type="button">CNAEs</button>
+        <button id="aba-socios" role="tab" aria-selected="false" aria-controls="painel-socios" tabindex="-1" type="button">Sócios e administradores</button>
+        <button id="aba-localizacao" role="tab" aria-selected="false" aria-controls="painel-localizacao" tabindex="-1" type="button">Localização</button>
+      </div>
+      <section id="painel-cadastro" role="tabpanel" aria-labelledby="aba-cadastro" tabindex="0" class="painel">
+        <h3>Identificação empresarial</h3>
+        <dl id="identificacao-dados" class="dados"></dl>
+        <section class="grupo">
+          <h3>Situação cadastral e códigos</h3>
+          <dl id="complementares-dados" class="dados"></dl>
+        </section>
+      </section>
+      <section id="painel-fiscal" role="tabpanel" aria-labelledby="aba-fiscal" tabindex="0" class="painel" hidden>
+        <h3>Informações cadastrais e opções tributárias</h3>
+        <dl id="tributos-dados" class="dados"></dl>
+        <p class="aviso">Opções pelo Simples e MEI são informações cadastrais que podem estar defasadas. Confirme nos serviços oficiais.</p>
+        <section class="grupo">
+          <h3>Histórico de formas de tributação</h3>
+          <p class="ajuda">Registros históricos da fonte, não comprovação do regime tributário vigente.</p>
+          <p id="sem-regimes" class="ajuda" hidden>Histórico não informado pela fonte.</p>
+          <div id="tabela-regimes" class="tabela" hidden>
+            <table><thead><tr><th scope="col">Ano</th><th scope="col">Forma de tributação</th><th scope="col">Escriturações</th></tr></thead>
+            <tbody id="regimes"></tbody></table>
+          </div>
+        </section>
+      </section>
+      <section id="painel-atividades" role="tabpanel" aria-labelledby="aba-atividades" tabindex="0" class="painel" hidden>
+        <h3>Atividades econômicas</h3>
+        <dl id="principal-dados" class="dados"></dl>
+        <h4>CNAEs secundários</h4>
+        <p id="sem-cnaes" class="ajuda" hidden>Não informados pela fonte.</p>
+        <div id="tabela-cnaes" class="tabela" hidden>
+          <table><thead><tr><th scope="col">Código</th><th scope="col">Descrição</th></tr></thead>
+          <tbody id="cnaes"></tbody></table>
+        </div>
+      </section>
+      <section id="painel-socios" role="tabpanel" aria-labelledby="aba-socios" tabindex="0" class="painel" hidden>
+        <h3>Quadro de Sócios e Administradores (QSA)</h3>
+        <p id="qsa-contagem" class="ajuda"></p>
+        <p class="ajuda">Mostra nome, qualificação e data de entrada, quando informados. Não exibe documentos pessoais, idade ou representantes.</p>
+        <p id="sem-socios" class="ajuda" hidden>QSA não informado pela fonte.</p>
+        <div id="tabela-socios" class="tabela" hidden>
+          <table><thead><tr><th scope="col">Nome / razão social</th><th scope="col">Qualificação</th><th scope="col">Data de entrada</th></tr></thead>
+          <tbody id="socios"></tbody></table>
+        </div>
+      </section>
+      <section id="painel-localizacao" role="tabpanel" aria-labelledby="aba-localizacao" tabindex="0" class="painel" hidden>
+        <h3>Endereço do estabelecimento</h3>
+        <dl id="endereco-dados" class="dados"></dl>
+        <section class="grupo">
+          <h3>Contatos cadastrais</h3>
+          <p class="ajuda">Dados declarados no cadastro, não verificados como contatos atuais ou exclusivamente empresariais.</p>
+          <dl id="contatos-dados" class="dados"></dl>
+        </section>
+      </section>
+      <p id="consulta-data" class="ajuda"></p>
+      <div class="acoes resultado-acoes">
+        <button id="copiar" type="button">Copiar dados cadastrais</button>
+        <a class="botao-link" href="https://solucoes.receita.fazenda.gov.br/Servicos/cnpjreva/" target="_blank" rel="noopener noreferrer">Consultar comprovante oficial ↗</a>
+      </div>
+      <p class="ajuda">A cópia reúne os dados empresariais e históricos, sem nomes do QSA, e-mails ou telefones.</p>
+      <p id="mensagem-copia" role="status" aria-live="polite"></p>
+    </section>
+    <footer>
+      <p>Fonte: <a href="https://brasilapi.com.br/docs#tag/CNPJ" target="_blank" rel="noopener noreferrer">BrasilAPI</a>. Consulta informativa: a base pode estar defasada. Situação ativa não comprova regularidade fiscal.</p>
+      <p>Projeto educacional. Sem histórico de consultas ou armazenamento de cadastros na aplicação.</p>
+    </footer>
+  </main>
+</body>
+</html>
